@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<title>Votaste</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Um guia de restaurantes do Algarve, de pessoas para pessoas.">
+<meta name="theme-color" content="#2e5561">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icone-180.png"><link rel="icon" href="icone-180.png">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#171b1c);--ink:light-dark(#22292b,#edf1f0);--mut:light-dark(#5f6b6c,#a9b5b5);--line:light-dark(#dbe1dd,#354041);--soft:light-dark(#edf1ee,#22292a);--sea:light-dark(#2e5561,#9ccbd8);--seabg:#2e5561;--k1:light-dark(#a4492f,#f0a088);--k2:light-dark(#5f6b2e,#bccb7c);--k3:light-dark(#2c6379,#8fc6dd);--k4:light-dark(#8a6414,#e2bd6c);--red:light-dark(#a8321f,#ff9a84);--se:Newsreader,Georgia,serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:var(--se);font-weight:500;line-height:1.12;margin:0}
+.band{padding-inline:max(16px,calc(50vw - 560px))}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.bt{min-height:44px;padding:8px 18px;border:0;border-radius:8px;background:var(--seabg);color:#fff;font-weight:600}
+.bt.l{background:var(--soft);color:var(--ink)}.bt.r{background:transparent;color:var(--red)}
+.bt:disabled{opacity:.5}
+a{color:var(--sea)}
+:focus-visible{outline:3px solid var(--sea);outline-offset:2px}
+label.f{display:block;font-weight:600;margin-top:14px}
+input:not([type=radio],[type=checkbox]),select,textarea{width:100%;min-height:46px;font-size:16px;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);font-weight:400}
+textarea{min-height:110px;resize:vertical;display:block}
+.mut{color:var(--mut)}.sm{font-size:14px}.err{color:var(--red);font-weight:600;min-height:1.5em;margin:10px 0 0}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:#2e5561;color:#fff;overflow:clip}header :focus-visible{outline-color:#fff}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-block:10px}
+.top button{background:none;border:0;min-height:44px;padding:6px 8px;font-weight:600}
+.marca{display:block;margin-inline-start:-2px}.marca svg{display:block}.top button{white-space:nowrap}
+.hero{padding-top:14px;padding-bottom:30px}
+.hero h1{text-wrap:balance;font-size:clamp(29px,4vw,42px);font-weight:400;max-width:15em}
+</style>
+<header>
+ <div class="band top"><a class="marca" href="#" aria-label="Votaste"><svg viewBox="100 100 480 480" width="52" height="52" aria-hidden="true"><circle cx="340" cy="340" r="236" fill="#fff"/><circle cx="340" cy="340" r="190" fill="none" stroke="#cfdcdd" stroke-width="7"/><path d="M256 325L322 436L428 242" fill="none" stroke="#a4492f" stroke-width="50" stroke-linejoin="round" stroke-linecap="round"/></svg></a><div class="row" style="flex-wrap:nowrap;gap:4px"><button id="lingua" type="button">EN</button><button id="conta" type="button"></button></div></div>
+ <div class="band hero" id="hero">
+  <div><h1 data-t="titulo"></h1></div>
+ </div>
+</header>
+<style>
+.filtros{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:10px;padding-block:16px;background:var(--soft);border-bottom:1px solid var(--line)}
+@media(max-width:720px){.filtros{grid-template-columns:1fr 1fr}.filtros>:first-child,.filtros>:last-child{grid-column:1/-1}}
+#lista{padding-block:8px 48px}
+.rr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 24px;width:100%;text-align:start;background:none;border:0;border-bottom:1px solid var(--line);padding:18px 0;align-items:center}
+.rr h2{font-size:24px}.rr:hover h2{color:var(--sea)}
+.notas{display:grid;grid-template-columns:repeat(4,74px);text-align:start}
+.notas .num{font-size:30px;display:block;font-variant-numeric:lining-nums tabular-nums;color:var(--c)}.notas i{display:block;height:4px;margin:3px 8px 4px 0;border-radius:2px;background:linear-gradient(90deg,var(--c) var(--w),var(--line) 0)}
+.k1{--c:var(--k1)}.k2{--c:var(--k2)}.k3{--c:var(--k3)}.k4{--c:var(--k4)}.notas small{font-size:13px;color:var(--mut)}
+.notas .p .num{font-size:22px;line-height:34px}.notas .p i{visibility:hidden}
+.poucos{max-width:15em;text-align:end}
+@media(max-width:600px){.rr{grid-template-columns:1fr}.notas{grid-template-columns:repeat(4,1fr);text-align:start}.poucos{text-align:start;max-width:none}}
+.falta{padding:22px 0;display:flex;gap:12px 20px;flex-wrap:wrap;align-items:center;justify-content:space-between}.tag{font-size:13px;color:var(--sea);font-weight:600}
+.vazio{text-align:center;padding:48px 0}.vazio h2{font-size:28px;margin-bottom:8px}
+footer{border-top:1px solid var(--line);color:var(--mut);padding-block:20px}footer button{background:none;border:0;text-decoration:underline;min-height:44px;padding:0}
+</style>
+<main id="publico">
+ <div class="band filtros"><input id="q" type="search"><select id="fz"></select><select id="fc"></select><select id="ord"></select></div>
+ <div class="band" id="lista" aria-live="polite"></div>
+</main>
+<style>
+#gestao{padding-block:26px 60px}#gestao h1{font-size:34px}
+.abas{display:flex;gap:6px;overflow-x:auto;margin:16px 0}.abas .bt{flex:none}.abas .bt:not(.on){background:var(--soft);color:var(--ink)}
+.item{padding:16px 0;border-bottom:1px solid var(--line)}.item h3{font-size:19px}.item .row{margin-top:10px}
+.item blockquote{margin:10px 0;padding:12px 14px;background:var(--soft);border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere}
+</style>
+<main id="gestao" class="band" hidden></main>
+<footer class="band"><div class="row" style="justify-content:space-between"><svg id="letras" viewBox="-6 36 647 131" height="30" role="img" aria-label="Votaste"><path fill="var(--k1)" d="M103.9 63.8 63.4 162.1H55.1L10 64.8L-2.1 60.8V57.6H49.8V60.9L36.1 64.4L70.6 142.2L65.7 143L95.8 63.8L82.3 60.9V57.6H115.3V60.9ZM167.3 157.1Q175.9 157.1 181.7 151.9Q187.4 146.7 190.3 136.1Q193.1 125.6 193.1 109.7Q193.1 93.5 190.3 82.6Q187.6 71.6 181.9 66.1Q176.3 60.5 167.6 60.5Q159 60.5 153.2 65.7Q147.5 71 144.7 81.5Q141.8 92 141.8 107.9Q141.8 124.1 144.6 135Q147.4 146 153 151.5Q158.7 157.1 167.3 157.1ZM166.8 162.2Q152.6 162.2 141.2 155.4Q129.8 148.6 123.2 136.6Q116.6 124.5 116.6 108.8Q116.6 93.1 123.4 81Q130.3 69 142 62.2Q153.7 55.4 168.2 55.4Q182.7 55.4 194 62.2Q205.3 69 211.9 81Q218.4 93 218.4 108.8Q218.4 124.5 211.4 136.6Q204.4 148.6 192.7 155.4Q181 162.2 166.8 162.2Z"/><path fill="var(--sea)" d="M259.2 132.4Q259.2 139.6 263.7 143.2Q268.2 146.8 275.9 146.8Q280.4 146.8 285.3 146Q290.2 145.3 296.8 143.4V146.7Q287.1 152.8 280.8 156.2Q274.6 159.6 269.9 160.9Q265.3 162.3 260.3 162.3Q253.6 162.3 248.1 159.5Q242.5 156.7 239.2 150.6Q235.8 144.6 235.8 134.9V72.4L222.2 63.3V61.5Q223.3 60.8 225.8 59.4Q228.3 57.9 231.8 55.7Q235.4 53.6 239.6 50.9Q243.9 48.3 248.6 45.4Q253.3 42.5 258 39.6H259.2V60.9ZM250.8 69.9V57.6H293.7L292 69.9ZM359.6 93.9 360.3 98.4Q347.8 102.4 340.1 106.1Q332.4 109.8 328.3 113.5Q324.3 117.2 322.8 121.4Q321.3 125.6 321.3 130.7Q321.3 139.2 325.7 143.3Q330.2 147.4 336.8 147.4Q341.8 147.4 345.6 145.4Q349.3 143.4 351.4 139.5Q353.6 135.6 353.6 129.7V83.4Q353.6 73.8 348.7 68.7Q343.9 63.6 334.1 63.6Q329.3 63.6 324.7 64.3Q320.1 64.9 317.4 66.1L322.4 61.5Q321.9 66.2 321.2 70.3Q320.5 74.5 319.6 77.5Q318.7 80.6 317.4 82.2Q316 84 313.2 85.1Q310.3 86.1 307.2 86.1Q303.1 86.1 300.8 84.6Q298.6 83 298.6 80Q298.6 75.7 302.7 71.3Q306.9 67 313.7 63.4Q320.4 59.8 328.4 57.6Q336.5 55.4 344.1 55.4Q356.1 55.4 363.3 58.9Q370.5 62.4 373.8 68.7Q377 75 377 83.5V141.1Q377 144.2 378 146.1Q379 147.9 380.8 148.8Q382.6 149.6 384.9 149.6Q388 149.6 391.1 148.7Q394.1 147.7 397.4 145.6V149Q389.9 157.3 383.9 159.8Q377.8 162.2 371 162.2Q364.6 162.2 360.8 159.5Q357 156.8 355.3 151.4Q353.7 146.1 353.4 138.4L354 138.7Q352.2 145.8 348.4 151.1Q344.5 156.4 339.1 159.3Q333.6 162.1 327 162.1Q314 162.1 305.8 155.4Q297.7 148.6 297.7 136.1Q297.7 129.6 299.9 124.6Q302.1 119.6 308.5 115Q314.9 110.5 327.2 105.5Q339.5 100.4 359.6 93.9ZM436.8 55.4Q444.1 55.4 449.9 56.8Q455.7 58.2 461.7 61L465.1 88.5H462L448 61.3L456.2 70.2Q450.8 64.7 446.1 62.4Q441.4 60.2 435.2 60.2Q426.4 60.2 421.7 63.9Q417 67.6 417 74.9Q417 78.8 418.7 82.1Q420.3 85.4 425.5 88.7Q430.6 91.9 441.3 95.8Q449.2 98.7 454.4 102.1Q459.7 105.6 462.8 109.7Q465.9 113.7 467.2 118.5Q468.4 123.2 468.4 128.7Q468.4 138.6 463 146.2Q457.6 153.7 448.4 158Q439.3 162.2 428 162.2Q419.7 162.2 413.3 160.7Q406.9 159.2 401.4 156.3L395.8 124.7H399.3L416.7 157.1L411.3 151.6Q414 153.5 416.9 154.8Q419.9 156 423 156.7Q426.2 157.3 429.3 157.3Q437.8 157.3 444.3 152.6Q450.8 147.8 450.8 138.2Q450.8 134.5 449.6 131.5Q448.4 128.4 445.6 125.7Q442.8 122.9 437.9 120.4Q433.1 117.8 425.8 115.3Q416 111.8 410.3 107.4Q404.5 103 402.1 97.5Q399.6 91.9 399.6 85Q399.6 75.6 404.7 69Q409.7 62.4 418.2 58.9Q426.6 55.4 436.8 55.4ZM509.8 132.4Q509.8 139.6 514.3 143.2Q518.8 146.8 526.5 146.8Q531 146.8 535.9 146Q540.8 145.3 547.4 143.4V146.7Q537.7 152.8 531.4 156.2Q525.2 159.6 520.5 160.9Q515.9 162.3 510.9 162.3Q504.2 162.3 498.7 159.5Q493.1 156.7 489.8 150.6Q486.4 144.6 486.4 134.9V72.4L472.8 63.3V61.5Q473.9 60.8 476.4 59.4Q478.9 57.9 482.4 55.7Q486 53.6 490.2 50.9Q494.5 48.3 499.2 45.4Q503.9 42.5 508.6 39.6H509.8V60.9ZM501.4 69.9V57.6H544.3L542.6 69.9ZM597.1 55.4Q608.3 55.4 616.4 59.9Q624.6 64.5 629.3 73.2Q634 82 635 94.6H568.3V88.2H622.7L612.4 92.5Q611.5 81.2 609.2 74.3Q607 67.4 603.2 64.1Q599.5 60.9 594 60.9Q586.8 60.9 581.6 65.2Q576.5 69.4 573.8 77.9Q571 86.5 571 99.4Q571 115.7 575.2 125.8Q579.3 136 587.3 140.6Q595.2 145.3 606.7 145.3Q612.2 145.3 617.3 143.8Q622.4 142.4 627 139.5Q631.6 136.5 635.3 132L637.2 133.4Q630.7 144.1 624.2 150.4Q617.7 156.7 610.6 159.5Q603.4 162.2 595 162.2Q581.4 162.2 570.7 156.3Q560 150.3 553.9 138.8Q547.7 127.3 547.7 110.7Q547.7 95.8 553.5 83.2Q559.3 70.6 570.3 63Q581.4 55.4 597.1 55.4Z"/></svg><button type="button" id="priv" data-t="privTit"></button></div></footer>
+<style>
+dialog{width:min(640px,100%);max-height:92dvh;overflow:auto;border:0;border-radius:14px;padding:22px;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:#10191bb8}
+@media(max-width:600px){dialog{margin:auto 0 0;max-width:100%;border-radius:14px 14px 0 0}}
+.fecha{float:inline-end;width:44px;height:44px;border:0;border-radius:50%;background:var(--soft);font-size:22px;margin:-6px -6px 0 10px}
+dialog h2{font-size:29px}dialog h3{font-size:21px;margin-top:26px}
+dialog .notas{grid-template-columns:repeat(4,1fr);text-align:start;margin:18px 0;padding:14px 0;border-block:1px solid var(--line)}
+.parecidos{margin-top:8px}.parecidos button{display:block;width:100%;text-align:start;min-height:44px;border:0;border-bottom:1px solid var(--line);background:none;padding:6px 0;color:var(--sea);font-weight:600}
+.rev{margin:0;padding:12px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+fieldset{border:0;padding:0;margin:16px 0 0}legend{font-weight:600;padding:0 0 6px}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.seg label{position:relative;text-align:center;border:1.5px solid var(--line);border-radius:10px;padding:7px 2px;font-size:13px;line-height:1.25;cursor:pointer}
+.seg b{display:block;font:500 22px var(--se)}
+.seg input{position:absolute;opacity:0;inset:0}
+.seg b{color:var(--c)}.seg label:has(:checked){background:var(--c);border-color:var(--c);color:var(--bg)}.seg :checked~b{color:inherit}
+.seg label:has(:focus-visible){outline:3px solid var(--sea);outline-offset:2px}
+.ck{display:flex;gap:10px;margin-top:16px;align-items:flex-start}.ck input{width:22px;height:22px;flex:none;margin:1px 0 0}
+#aviso{position:fixed;inset:16px 16px auto;margin:auto;width:fit-content;max-width:calc(100% - 32px);background:#22292b;color:#fff;border:1px solid #ffffff40;border-radius:8px;padding:12px 18px;z-index:9}
+.cw{position:relative;display:flex;align-items:center;max-width:100%}
+.cw>input{padding-right:40px!important}.cw>input::-webkit-search-cancel-button{display:none}
+.cw>.cx{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:36px;height:36px;border:0;border-radius:50%;background:transparent;opacity:.6;font:22px/1 system-ui;display:none;align-items:center;justify-content:center;padding:0}
+.cw.has>.cx{display:inline-flex}
+</style>
+<dialog id="dlg"></dialog>
+<div id="aviso" role="status" popover="manual"></div>
+<script>
+{
+const API_URL = 'https://script.google.com/macros/s/AKfycbwoDL1XiBja7unfS52O2jTgaO2F8DBWXkzmQz3DVkfzFYKYEUWrgTRIUGw6RF6RcH-l/exec';   // endereço do servidor, termina em /exec
+const ZONAS = ['Almancil','Quinta do Lago','Vale do Lobo','Garrão e Ancão'];
+const T = {
+pt:{titulo:'Um guia de restaurantes do Algarve, de pessoas para pessoas',comida:'Comida',ambiente:'Ambiente',servico:'Serviço',preco:'Preço',
+privTit:'Privacidade',entrar:'Entrar ou inscrever',conta:'A minha conta',procurar:'Procurar restaurante',zonas:'Todas as zonas',cozinhas:'Todas as cozinhas',
+o_comida:'Melhor comida',o_ambiente:'Melhor ambiente',o_servico:'Melhor serviço',o_preco:'Mais barato',o_nome:'Nome',
+vazio1:'Ainda não há restaurantes',vazio2:'Acrescenta o primeiro e dá-lhe a tua nota.',falta:'Não encontras o restaurante?',juntar:'Acrescentar restaurante',juntarN:n=>`Acrescentar “${n}”`,novoTx:'Podes avaliá-lo logo a seguir. Os outros só o veem depois de um gestor confirmar os dados.',nomeR:'Nome do restaurante',zona:'Zona',cozinha:'Cozinha (opcional)',morada:'Morada (opcional)',continuar:'Acrescentar e avaliar',jaHa:'Já está na lista? Escolhe-o:',existia:'Já existia. Podes avaliá-lo aqui.',porConfirmar:'Por confirmar, só tu o vês',nada:'Nenhum restaurante com estes filtros',limpar:'Limpar filtros',
+votos:n=>n===1?'1 voto':n+' votos',faltam:(n,m)=>`${n} de ${m} votos para ter nota`,votaste:'já votaste',
+fechar:'Fechar',mapa:'Ver no mapa',site:'Site',partilhar:'Copiar link',copiado:'Link copiado',precoNota:'Preço: valor mediano por pessoa, jantar com uma bebida.',
+revTit:'O que dizem',revNada:'Ainda não há reviews publicadas.',revTranca:n=>n?(n===1?'Há 1 review. Inscreve-te para a leres.':`Há ${n} reviews. Inscreve-te para as leres.`):'Inscreve-te para votar e ler as reviews.',
+votar:'A tua avaliação',n0:'Fraco',n1:'Bom',n2:'Muito bom',n3:'Excelente',qPreco:'Quanto se gasta por pessoa? (€)',qPrecoAj:'Jantar com uma bebida. Opcional.',qTexto:'Review',qTextoAj:'Opcional, até 600 letras. É lida e aprovada antes de ser publicada, sem o teu nome.',
+guardar:'Guardar avaliação',guardado:'Avaliação guardada',guardadoRev:'Avaliação guardada. A review aguarda aprovação.',retirar:'Retirar o meu voto',retirado:'Voto retirado',
+e_pendente:'A tua review aguarda aprovação.',e_aprovado:'A tua review está publicada. Se a mudares, volta a ser revista.',e_recusado:'A tua review não foi publicada. Podes alterá-la. As tuas notas contam na mesma.',
+entTit:'Entrar ou inscrever',entTx:'Ou recebe um código por email. Não precisas de password.',entSo:'Enviamos-te um código por email. Não precisas de password.',google:'Entrar com Google',gFalha:'O botão da Google não abriu aqui. Usa o código por email.',email:'Email',enviar:'Enviar código',codTit:'Escreve o código',codTx:e=>`Enviámos 6 algarismos para ${e}. Vê também no spam.`,cod:'Código',confirmar:'Confirmar',outro:'Usar outro email',
+nomeTit:'Falta só o teu nome',nome:'Nome',nomeAj:'Só os gestores o veem.',aceito:'Li e aceito a informação de privacidade.',criar:'Criar inscrição',bemvindo:'Já podes votar',
+sair:'Sair',gestao:'Gestão',apagarConta:'Apagar a minha conta',apagarC2:'Confirmar: apagar conta e votos',apagada:'Conta apagada',
+priv:'<p>Guardamos o teu nome, o teu email, as tuas notas, as tuas reviews e os restaurantes que acrescentas, para garantir um voto por pessoa e para rever os textos antes de os publicar. Se entrares com a Google, usamos dela só o teu nome e o teu email.</p><p>O teu nome e o teu email só são vistos pelos gestores da app e não são partilhados. As notas aparecem somadas às dos outros e as reviews aparecem sem nome.</p><p>Os dados ficam numa conta Google dos gestores. Podes apagar a tua conta e tudo o que escreveste em «A minha conta», quando quiseres.</p>',
+resp:'Responsável pelos dados',respPedido:'Escreve para este email para pedires, corrigires ou apagares os teus dados.',carregar:'A carregar…',repetir:'Tentar outra vez',
+er:{servidor:'Algo falhou. Tenta outra vez.',rede:'Sem ligação ao servidor. Tenta outra vez.',ligar:'A app ainda não está ligada ao servidor.',sessao:'A tua sessão terminou. Entra outra vez.',permissao:'Só para gestores.',email:'Verifica o email.',espera:'Pediste muitos códigos. Espera uma hora.',quota:'Hoje já não conseguimos enviar mais códigos. Tenta amanhã.',expirado:'O código expirou. Pede outro.',codigo:'Código errado.',google:'Não foi possível entrar com a Google. Usa o código por email.',bloqueado:'Esta conta está bloqueada.',nome:'Escreve o teu nome.',aceita:'Falta aceitar a informação de privacidade.',notas:'Falta dar nota à comida, ao ambiente e ao serviço.',preco:'Escreve um preço entre 1 e 1000 €.',campos:'Faltam campos obrigatórios.',muitos:'Já tens 10 restaurantes por confirmar. Espera que sejam vistos.',mudou:'A pessoa alterou esta review entretanto. Lê a versão nova.'}},
+en:{titulo:'A guide to Algarve restaurants, by people for people',comida:'Food',ambiente:'Ambience',servico:'Service',preco:'Cost',
+privTit:'Privacy',entrar:'Sign in or join',conta:'My account',procurar:'Search restaurants',zonas:'All areas',cozinhas:'All cuisines',
+o_comida:'Best food',o_ambiente:'Best ambience',o_servico:'Best service',o_preco:'Lowest cost',o_nome:'Name',
+vazio1:'No restaurants yet',vazio2:'Add the first one and rate it.',falta:'Can’t find the restaurant?',juntar:'Add a restaurant',juntarN:n=>`Add “${n}”`,novoTx:'You can rate it straight away. Others see it once a manager has checked the details.',nomeR:'Restaurant name',zona:'Area',cozinha:'Cuisine (optional)',morada:'Address (optional)',continuar:'Add and rate',jaHa:'Already listed? Choose it:',existia:'It was already listed. You can rate it here.',porConfirmar:'Being checked, only you can see it',nada:'No restaurants match these filters',limpar:'Clear filters',
+votos:n=>n===1?'1 vote':n+' votes',faltam:(n,m)=>`${n} of ${m} votes needed for a score`,votaste:'you voted',
+fechar:'Close',mapa:'Open map',site:'Website',partilhar:'Copy link',copiado:'Link copied',precoNota:'Cost: median per person, dinner with one drink.',
+revTit:'What people say',revNada:'No reviews published yet.',revTranca:n=>n?(n===1?'There is 1 review. Join to read it.':`There are ${n} reviews. Join to read them.`):'Join to vote and read reviews.',
+votar:'Your rating',n0:'Poor',n1:'Good',n2:'Very good',n3:'Excellent',qPreco:'Cost per person (€)',qPrecoAj:'Dinner with one drink. Optional.',qTexto:'Review',qTextoAj:'Optional, up to 600 characters. We read and approve it before publishing, without your name.',
+guardar:'Save rating',guardado:'Rating saved',guardadoRev:'Rating saved. Your review is awaiting approval.',retirar:'Remove my vote',retirado:'Vote removed',
+e_pendente:'Your review is awaiting approval.',e_aprovado:'Your review is published. If you change it, we review it again.',e_recusado:'Your review was not published. You can change it. Your scores still count.',
+entTit:'Sign in or join',entTx:'Or get a code by email. No password needed.',entSo:'We email you a code. No password needed.',google:'Sign in with Google',gFalha:'The Google button did not open here. Use the email code.',email:'Email',enviar:'Send code',codTit:'Enter the code',codTx:e=>`We sent 6 digits to ${e}. Check your spam folder too.`,cod:'Code',confirmar:'Confirm',outro:'Use another email',
+nomeTit:'Just your name left',nome:'Name',nomeAj:'Only the managers see it.',aceito:'I have read and accept the privacy information.',criar:'Join',bemvindo:'You can vote now',
+sair:'Sign out',gestao:'Manage',apagarConta:'Delete my account',apagarC2:'Confirm: delete account and votes',apagada:'Account deleted',
+priv:'<p>We keep your name, email, scores, reviews and the restaurants you add, so that each person has one vote and so that we can read reviews before publishing them. If you sign in with Google, we only use your name and email from it.</p><p>Only the app managers see your name and email, and we do not share them. Scores are shown combined with everyone else’s and reviews appear without a name.</p><p>The data is kept in a Google account belonging to the managers. You can delete your account and everything you wrote under “My account” at any time.</p>',
+resp:'Responsible for your data',respPedido:'Write to this address to ask for, correct or delete your data.',carregar:'Loading…',repetir:'Try again',
+er:{servidor:'Something went wrong. Try again.',rede:'Could not reach the server. Try again.',ligar:'The app is not connected to its server yet.',sessao:'Your session ended. Sign in again.',permissao:'Managers only.',email:'Check the email address.',espera:'Too many codes requested. Wait an hour.',quota:'We cannot send more codes today. Try tomorrow.',expirado:'The code expired. Ask for another.',codigo:'Wrong code.',google:'Google sign-in failed. Use the email code.',bloqueado:'This account is blocked.',nome:'Enter your name.',aceita:'Please accept the privacy information.',notas:'Score food, ambience and service first.',preco:'Enter a cost between €1 and €1000.',campos:'Required fields are missing.',muitos:'You already have 10 restaurants waiting to be checked.',mudou:'This review has changed. Read the new version.'}}};
+
+const $=i=>document.getElementById(i), esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const mem={get(k){try{return localStorage.getItem('votaste.'+k)}catch{return null}},set(k,v){try{v==null?localStorage.removeItem('votaste.'+k):localStorage.setItem('votaste.'+k,v)}catch{}}};
+let lg=mem.get('lg')||(/^pt/i.test(navigator.language)?'pt':'en'), t=T[lg], token=mem.get('t'), D=null, G=null, aba='rever', depois=null, erroLista='';
+const K=['comida','ambiente','servico'];
+
+async function api(a,d={}){
+ let r; const p={...d,a,t:token,lingua:lg};
+ if(window.DEMO)r=await window.DEMO(p);
+ else if(!API_URL)r={erro:'ligar'};
+ else try{r=await(await fetch(API_URL,{method:'POST',body:JSON.stringify(p)})).json()}catch{r={erro:'rede'}}
+ if(r.erro){if(r.erro==='sessao')porToken(null);const e=new Error(t.er[r.erro]||t.er.servidor);e.cod=r.erro;throw e}
+ return r;
+}
+function porToken(x){token=x;mem.set('t',x)}
+let av;function aviso(m){const e=$('aviso');e.textContent=m;try{e.hidePopover();}catch{}try{e.showPopover()}catch{}clearTimeout(av);av=setTimeout(()=>{try{e.hidePopover()}catch{}},3500)}
+async function carregar(){try{D=await api('lista');erroLista='';if(token&&!D.eu)porToken(null)}catch(e){erroLista=e.message}desenhar()}
+
+function textos(){
+ document.documentElement.lang=lg==='pt'?'pt-PT':'en';
+ document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t[e.dataset.t]);
+ $('lingua').textContent=lg==='pt'?'EN':'PT';$('q').placeholder=t.procurar;$('q').ariaLabel=t.procurar;
+ const o=$('ord').value||'comida';$('ord').innerHTML=[...K,'preco','nome'].map(k=>`<option value="${k}">${t['o_'+k]}</option>`).join('');$('ord').value=o;
+}
+function opcoes(id,todos,vals){const s=$(id),v=s.value;s.ariaLabel=todos;s.innerHTML=`<option value="">${todos}</option>`+vals.map(x=>`<option>${esc(x)}</option>`).join('');s.value=vals.includes(v)?v:''}
+const unicos=(k)=>[...new Set((D?.restaurantes||[]).map(r=>r[k]).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt'));
+const sem=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const notas=r=>`<div class="notas">${K.map((k,i)=>`<span class="k${i+1}"><b class="num">${r[k]}</b><i style="--w:${r[k]/.3}%"></i><small>${t[k]}</small></span>`).join('')}<span class="p k4"><b class="num">${r.preco?r.preco+' €':'–'}</b><i></i><small>${t.preco}</small></span></div>`;
+
+function desenhar(){
+ textos();
+ const pend=D?.pendentes;$('conta').textContent=D?.eu?(D.eu.gestor?t.gestao+(pend?` (${pend})`:''):t.conta):t.entrar;
+ opcoes('fz',t.zonas,unicos('zona'));opcoes('fc',t.cozinhas,unicos('cozinha'));
+ desLista();
+}
+function desLista(){
+ const L=$('lista');
+ if(!D){L.innerHTML=`<div class="vazio"><p>${esc(erroLista||t.carregar)}</p>${erroLista?`<button class="bt" data-a="recarregar">${t.repetir}</button>`:''}</div>`;return}
+ const todos=D.restaurantes,q=sem($('q').value.trim()),z=$('fz').value,c=$('fc').value,o=$('ord').value;
+ const falta=n=>`<div class="falta"><span class="mut">${t.falta}</span><button type="button" class="bt l" data-a="propor" data-id="${esc(n)}">${n?esc(t.juntarN(n)):t.juntar}</button></div>`,qq=$('q').value.trim();
+ if(!todos.length){L.innerHTML=`<div class="vazio"><h2>${t.vazio1}</h2><p class="mut">${t.vazio2}</p><button type="button" class="bt" data-a="propor" data-id="${esc(qq)}">${qq?esc(t.juntarN(qq)):t.juntar}</button></div>`;return}
+ const v=todos.filter(r=>(!z||r.zona===z)&&(!c||r.cozinha===c)&&(!q||sem([r.nome,r.zona,r.cozinha].join(' ')).includes(q)));
+ const n=(a,b)=>a.nome.localeCompare(b.nome,'pt');
+ v.sort((a,b)=>o==='nome'?n(a,b):o==='preco'?(a.preco??1e9)-(b.preco??1e9)||n(a,b):(b[o]??-1)-(a[o]??-1)||b.n-a.n||n(a,b));
+ L.innerHTML=(v.map(r=>`<button type="button" class="rr" data-a="abrir" data-id="${esc(r.id)}"><span><h2>${esc(r.nome)}</h2><span class="mut">${[r.cozinha,r.zona].filter(Boolean).map(esc).join(', ')}</span><br><span class="mut sm">${t.votos(r.n)}${D.votos[r.id]?', '+t.votaste:''}</span>${r.pendente?`<br><span class="tag">${t.porConfirmar}</span>`:''}</span>${r.comida!=null?notas(r):`<span class="mut sm poucos">${t.faltam(r.n,D.min)}</span>`}</button>`).join('')||`<div class="vazio" style="padding-bottom:20px"><h2>${t.nada}</h2><button class="bt l" data-a="limpar">${t.limpar}</button></div>`)+falta(v.length?'':qq);
+}
+
+/* ---------- janelas ---------- */
+const dlg=$('dlg');
+function janela(h){dlg.innerHTML=`<button type="button" class="fecha" data-a="fechar" aria-label="${t.fechar}">×</button>`+h;if(!dlg.open)dlg.showModal();dlg.scrollTop=0}
+function erro(m){const e=dlg.querySelector('.err');if(e)e.textContent=m;else aviso(m)}
+dlg.addEventListener('close',()=>{if(location.hash.startsWith('#r-'))history.replaceState(null,'','#');dlg.innerHTML=''});
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+
+function abrir(id){
+ const r=D?.restaurantes.find(x=>x.id===id);if(!r)return;
+ try{history.replaceState(null,'','#r-'+id)}catch{}
+ const m=D.votos[id],site=/^https?:\/\//i.test(r.site)?r.site:'';
+ janela(`<h2>${esc(r.nome)}</h2><div class="mut">${[r.cozinha,r.zona].filter(Boolean).map(esc).join(', ')}</div>${r.pendente?`<div class="tag">${t.porConfirmar}</div>`:''}
+ ${r.comida!=null?notas(r)+`<div class="mut sm">${t.votos(r.n)}. ${t.precoNota}</div>`:`<p class="mut">${t.faltam(r.n,D.min)}</p>`}
+ ${r.descricao?`<p>${esc(r.descricao)}</p>`:''}
+ <div>${[r.morada,r.telefone].filter(Boolean).map(esc).join('<br>')}</div>
+ <div class="row" style="margin-top:10px"><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([r.nome,r.morada||r.zona,'Algarve'].join(', '))}" target="_blank" rel="noopener">${t.mapa}</a>${site?`<a href="${esc(site)}" target="_blank" rel="noopener">${t.site}</a>`:''}<button type="button" class="bt l" data-a="link">${t.partilhar}</button></div>
+ <h3>${t.revTit}</h3><div id="revs">${D.eu?t.carregar:`<p>${t.revTranca(r.reviews)}</p><button type="button" class="bt" data-a="entrar" data-id="${esc(id)}">${t.entrar}</button>`}</div>
+ ${D.eu?`<form id="fv" data-id="${esc(id)}"><h3>${t.votar}</h3>${m?.estado?`<p class="mut">${t['e_'+m.estado]||''}</p>`:''}
+ ${K.map((k,i)=>`<fieldset class="k${i+1}"><legend>${t[k]}</legend><div class="seg">${[0,1,2,3].map(n=>`<label><input type="radio" name="${k}" value="${n}" ${m&&+m[k]===n?'checked':''}><b>${n}</b>${t['n'+n]}</label>`).join('')}</div></fieldset>`).join('')}
+ <label class="f" for="vp">${t.qPreco}</label><input id="vp" type="number" inputmode="numeric" min="1" max="1000" value="${esc(m?.preco??'')}"><div class="mut sm">${t.qPrecoAj}</div>
+ <label class="f" for="vt">${t.qTexto}</label><textarea id="vt" maxlength="600">${esc(m?.texto??'')}</textarea><div class="mut sm">${t.qTextoAj}</div>
+ <p class="err" role="alert"></p><div class="row"><button class="bt">${t.guardar}</button>${m?`<button type="button" class="bt r" data-a="retirar" data-id="${esc(id)}">${t.retirar}</button>`:''}</div></form>`:''}`);
+ if(D.eu)api('reviews',{rid:id}).then(x=>{const e=$('revs');if(e&&$('fv')?.dataset.id===id)e.innerHTML=x.reviews.map(v=>`<p class="rev">“${esc(v.texto)}”</p>`).join('')||`<p class="mut">${t.revNada}</p>`}).catch(e=>{const x=$('revs');if(x)x.textContent=e.message});
+}
+function parecidos(n){const x=sem(n.trim());return x.length<3?[]:D.restaurantes.filter(r=>{const y=sem(r.nome);return y.includes(x)||x.includes(y)}).slice(0,4)}
+function propor(nome=''){
+ if(!D)return;if(!D.eu)return entrar('+'+nome);if(D.eu.gestor)return formR({visivel:'sim',nome});
+ const l=(i,v)=>`<datalist id="${i}">${v.map(z=>`<option value="${esc(z)}">`).join('')}</datalist>`;
+ janela(`<h2>${t.juntar}</h2><p class="mut">${t.novoTx}</p><form id="fp"><label class="f" for="pn">${t.nomeR}</label><input id="pn" type="text" maxlength="80" value="${esc(nome)}" required><div id="pp" class="parecidos"></div><label class="f" for="pz">${t.zona}</label><input id="pz" type="text" maxlength="40" list="plz" required>${l('plz',[...new Set([...ZONAS,...unicos('zona')])])}<label class="f" for="pc">${t.cozinha}</label><input id="pc" type="text" maxlength="40" list="plc">${l('plc',unicos('cozinha'))}<label class="f" for="pm">${t.morada}</label><input id="pm" type="text" maxlength="160"><p class="err" role="alert"></p><button class="bt">${t.continuar}</button></form>`);
+ const ver=()=>{const p=parecidos($('pn').value);$('pp').innerHTML=p.length?`<span class="mut sm">${t.jaHa}</span>`+p.map(r=>`<button type="button" data-a="abrir" data-id="${esc(r.id)}">${esc(r.nome)}, ${esc(r.zona)}</button>`).join(''):''};
+ $('pn').oninput=ver;ver();
+}
+function seguir(x){if(!x)dlg.close();else if(x[0]==='+')propor(x.slice(1));else abrir(x)}
+function privTx(){const p=D?.responsavel;return t.priv+(p?.email?`<p><b>${t.resp}:</b> ${p.nome?esc(p.nome)+', ':''}<a href="mailto:${esc(p.email)}">${esc(p.email)}</a>. ${t.respPedido}</p>`:'')}
+function entrar(id){depois=id||null;janela(`${$("letras").outerHTML.replace('id="letras"','style="display:block;margin-bottom:14px"')}<h2>${t.entTit}</h2>${D?.google?'<div id="gb" style="min-height:44px;margin-top:18px"></div>':''}<p>${D?.google?t.entTx:t.entSo}</p><form id="fe"><label class="f" for="ee">${t.email}</label><input id="ee" type="email" autocomplete="email" required><p class="err" role="alert"></p><button class="bt">${t.enviar}</button></form>`);if(D?.google)botaoGoogle()}
+let gsi;
+async function comGoogle(cred){try{const r=await api('google',{cred});if(r.token)await entrou(r.token);else{bilhete=r.novo;pedeNome(r.nome)}}catch(e){erro(e.message)}}
+async function botaoGoogle(){
+ if(window.DEMO){$('gb').innerHTML=`<button type="button" class="bt l" data-a="gdemo">${t.google}</button>`;return}
+ try{
+  await(gsi=gsi||new Promise((ok,ko)=>{const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.onload=ok;s.onerror=ko;document.head.append(s)}).then(()=>google.accounts.id.initialize({client_id:D.google,callback:x=>comGoogle(x.credential)})));
+  const g=$('gb');if(g)google.accounts.id.renderButton(g,{theme:'outline',size:'large',shape:'pill',text:'continue_with',locale:lg==='pt'?'pt-PT':'en'});
+ }catch{gsi=null;const g=$('gb');if(g)g.textContent=t.gFalha}
+}
+let email='',bilhete='';
+function codigo(){janela(`<h2>${t.codTit}</h2><p>${esc(t.codTx(email))}</p><form id="fk"><label class="f" for="ek">${t.cod}</label><input id="ek" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="7" required><p class="err" role="alert"></p><div class="row"><button class="bt">${t.confirmar}</button><button type="button" class="bt l" data-a="entrar" data-id="${esc(depois||'')}">${t.outro}</button></div></form>`)}
+function pedeNome(nome=''){janela(`<h2>${t.nomeTit}</h2><form id="fn"><label class="f" for="en">${t.nome}</label><input id="en" type="text" autocomplete="name" maxlength="60" value="${esc(nome)}" required><div class="mut sm">${t.nomeAj}</div><details style="margin-top:14px"><summary>${t.privTit}</summary>${privTx()}</details><label class="ck"><input type="checkbox" id="ea"><span>${t.aceito}</span></label><p class="err" role="alert"></p><button class="bt">${t.criar}</button></form>`)}
+async function entrou(tk){porToken(tk);await carregar();aviso(t.bemvindo);seguir(depois)}
+function conta(){janela(`<h2>${t.conta}</h2><p>${esc(D.eu.nome)}<br><span class="mut">${esc(D.eu.email)}</span></p><p class="err" role="alert"></p><div class="row"><button type="button" class="bt" data-a="sair">${t.sair}</button><button type="button" class="bt r" data-a="apagarConta">${t.apagarConta}</button></div>`)}
+
+/* ---------- gestão (só em português) ---------- */
+async function gestao(){G=await api('g_dados');desGestao()}
+function vista(g){$('gestao').hidden=!g;$('publico').hidden=$('hero').hidden=!!g}
+function desGestao(){
+ vista(true);const pe=G.reviews.filter(r=>r.estado==='pendente'),pr=G.restaurantes.filter(r=>r.estado==='pendente');
+ const abas={rever:`Por rever (${pe.length+pr.length})`,restaurantes:`Restaurantes (${G.restaurantes.length})`,decididas:'Já decididas',pessoas:`Pessoas (${G.pessoas.length})`,regras:'Regras'};
+ const rev=r=>{const i=G.reviews.indexOf(r);return `<div class="item"><h3>${esc(r.restaurante)}</h3><div class="mut sm">${esc(r.pessoa)}, ${esc(r.email)}. Comida ${r.notas[0]}, ambiente ${r.notas[1]}, serviço ${r.notas[2]}${r.preco!==''?', '+esc(r.preco)+' €':''}</div><blockquote>${esc(r.texto)}</blockquote>${r.estado==='aprovado'?(r.publicado!==r.texto?`<div class="sm">Publicado: “${esc(r.publicado)}”</div>`:'<div class="sm">Publicada</div>'):r.estado==='recusado'?'<div class="sm">Recusada</div>':''}<div class="row">${r.estado!=='aprovado'?`<button class="bt" data-a="aprovar" data-i="${i}">Aprovar</button>`:''}<button class="bt l" data-a="excerto" data-i="${i}">Publicar só um excerto</button>${r.estado!=='recusado'?`<button class="bt r" data-a="recusar" data-i="${i}">${r.estado==='aprovado'?'Retirar':'Recusar'}</button>`:''}</div></div>`};
+ const c={
+  rever:()=>(pr.map(r=>`<div class="item"><h3>${esc(r.nome)}</h3><div class="mut sm">Restaurante novo. ${[r.cozinha,r.zona,r.morada].filter(Boolean).map(esc).join(', ')}. ${T.pt.votos(r.n)}${r.autor?'. Proposto por '+esc(r.autor):''}</div><div class="row"><button class="bt" data-a="aceitarR" data-id="${esc(r.id)}">Aprovar</button><button class="bt l" data-a="editar" data-id="${esc(r.id)}">Corrigir</button><button class="bt l" data-a="repetido" data-id="${esc(r.id)}">É repetido</button><button class="bt r" data-a="apagarR" data-id="${esc(r.id)}">Recusar</button></div></div>`).join('')+pe.map(rev).join(''))||'<p class="mut">Não há nada por rever.</p>',
+  decididas:()=>G.reviews.filter(r=>r.estado!=='pendente').map(rev).join('')||'<p class="mut">Ainda não decidiste nenhuma review.</p>',
+  restaurantes:()=>`<button class="bt" data-a="novo">Criar restaurante</button>`+G.restaurantes.map(r=>`<div class="item"><h3>${esc(r.nome)}</h3><div class="mut sm">${[r.cozinha,r.zona].filter(Boolean).map(esc).join(', ')}. ${T.pt.votos(r.n)}${r.estado==='pendente'?'. Por confirmar':r.visivel?'':'. Escondido'}</div><div class="row"><button class="bt l" data-a="editar" data-id="${esc(r.id)}">Editar</button><button class="bt l" data-a="repetido" data-id="${esc(r.id)}">É repetido</button></div></div>`).join(''),
+  pessoas:()=>G.pessoas.map(p=>`<div class="item"><h3>${esc(p.nome)}</h3><div class="mut sm">${esc(p.email)}. ${T.pt.votos(p.n)}, desde ${esc(p.criado.slice(0,10))}${p.gestor?'. Gestor':''}${p.bloqueado?'. Bloqueada, os votos não contam':''}</div>${p.gestor?'':`<div class="row"><button class="bt ${p.bloqueado?'l':'r'}" data-a="bloquear" data-id="${esc(p.uid)}">${p.bloqueado?'Desbloquear':'Bloquear'}</button></div>`}</div>`).join(''),
+  regras:()=>`<form id="fm" style="max-width:420px"><label class="f" for="gm">Votos mínimos para mostrar a nota</label><input id="gm" type="number" inputmode="numeric" min="1" max="50" value="${G.min}"><p class="mut sm">Com 1 ou 2 votos a nota diz pouco e um amigo do dono chega para a subir.</p><button class="bt">Guardar</button></form><form id="fd" style="max-width:420px;margin:28px 0"><h3>Responsável pelos dados</h3><p class="mut sm">Aparece a toda a gente na informação de privacidade. Podes trocar quando quiseres.</p>${G.responsavel.nome?'':'<p class="err">Falta o nome.</p>'}<label class="f" for="dn">Nome</label><input id="dn" type="text" maxlength="80" value="${esc(G.responsavel.nome)}" required><label class="f" for="de">Email</label><input id="de" type="email" maxlength="120" value="${esc(G.responsavel.email)}" required><p></p><button class="bt">Guardar</button></form><p class="mut">Emails com código que ainda podem sair hoje: ${G.emails}</p>`};
+ $('gestao').innerHTML=`<h1>Gestão</h1><div class="row" style="margin-top:12px"><button class="bt l" data-a="ver">Ver a app</button><button class="bt l" data-a="conta">A minha conta</button></div><div class="abas">${Object.entries(abas).map(([k,v])=>`<button class="bt ${k===aba?'on':''}" data-a="aba" data-id="${k}">${v}</button>`).join('')}</div>${c[aba]()}`;
+}
+function formR(r={visivel:'sim'}){
+ const f=(k,l,x='')=>`<label class="f" for="g_${k}">${l}</label><input id="g_${k}" type="text" value="${esc(r[k]||'')}" ${x}>`;
+ janela(`<h2>${r.id?'Editar restaurante':'Novo restaurante'}</h2><form id="fr" data-id="${esc(r.id||'')}">${f('nome','Nome','maxlength="80" required')}${f('zona','Zona','maxlength="40" list="lz" required')}<datalist id="lz">${[...new Set([...ZONAS,...unicos('zona')])].map(z=>`<option value="${esc(z)}">`).join('')}</datalist>${f('cozinha','Cozinha','maxlength="40" list="lc"')}<datalist id="lc">${unicos('cozinha').map(z=>`<option value="${esc(z)}">`).join('')}</datalist>${f('morada','Morada','maxlength="160"')}${f('telefone','Telefone','maxlength="30" inputmode="tel"')}${f('site','Site','maxlength="200" inputmode="url"')}
+ <label class="f" for="g_descricao">Descrição curta</label><textarea id="g_descricao" maxlength="300">${esc(r.descricao||'')}</textarea>
+ <label class="ck"><input type="checkbox" id="g_visivel" ${r.visivel||r.estado==='pendente'?'checked':''}><span>Visível na app</span></label><p class="err" role="alert"></p><div class="row"><button class="bt">Guardar</button>${r.id?`<button type="button" class="bt r" data-a="apagarR" data-id="${esc(r.id)}">Apagar</button>`:''}</div></form>`)}
+async function decidir(i,aprovar,texto){const r=G.reviews[i];try{await api('g_decidir',{rid:r.rid,uid:r.uid,lido:r.texto,aprovar,texto});aviso(aprovar?'Review publicada':'Review não publicada')}catch(e){aviso(e.message)}if(dlg.open)dlg.close();await gestao();carregar()}
+const dupla=(b,m)=>{if(b.dataset.ok)return true;b.dataset.ok=1;b.textContent=m;return false};
+
+/* ---------- ações ---------- */
+const A={
+ recarregar:carregar,fechar:()=>dlg.close(),abrir:b=>abrir(b.dataset.id),entrar:b=>entrar(b.dataset.id),
+ limpar(){$('q').value='';$('q').dispatchEvent(new Event('input'));$('fz').value=$('fc').value='';desLista()},
+ async link(){try{await navigator.clipboard.writeText(location.href);aviso(t.copiado)}catch{aviso(location.href)}},
+ async retirar(b){await api('retirar',{rid:b.dataset.id});dlg.close();await carregar();aviso(t.retirado)},
+ async sair(){try{await api('sair')}catch{}porToken(null);dlg.close();vista(false);carregar()},
+ async apagarConta(b){if(!dupla(b,t.apagarC2))return;await api('apagarConta');porToken(null);dlg.close();vista(false);await carregar();aviso(t.apagada)},
+ propor:b=>propor(b.dataset.id),gdemo:()=>comGoogle('ok-demo'),conta,ver(){vista(false);carregar()},aba(b){aba=b.dataset.id;desGestao()},novo:()=>formR(),editar:b=>formR(G.restaurantes.find(r=>r.id===b.dataset.id)),
+ async aceitarR(b){await api('g_guardar',{...G.restaurantes.find(r=>r.id===b.dataset.id),visivel:true});await gestao();carregar();aviso('Restaurante aprovado')},
+ repetido(b){const r=G.restaurantes.find(x=>x.id===b.dataset.id),o=G.restaurantes.filter(x=>x.id!==r.id&&x.estado!=='pendente').sort((a,b)=>a.nome.localeCompare(b.nome,'pt'));janela(`<h2>Juntar a outro</h2><p>Os votos em “${esc(r.nome)}” passam para o que escolheres e este desaparece. Não dá para desfazer.</p>${o.length?`<form id="fj" data-id="${esc(r.id)}"><label class="f" for="gj">Restaurante certo</label><select id="gj">${o.map(x=>`<option value="${esc(x.id)}">${esc(x.nome)}, ${esc(x.zona)}</option>`).join('')}</select><p class="err" role="alert"></p><button class="bt">Juntar</button></form>`:'<p class="mut">Ainda não há outro restaurante aprovado.</p>'}`)},
+ async apagarR(b){const n=G.restaurantes.find(r=>r.id===b.dataset.id).n;if(!dupla(b,`Confirmar: apagar com ${T.pt.votos(n)}`))return;await api('g_apagar',{id:b.dataset.id});if(dlg.open)dlg.close();await gestao();carregar()},
+ aprovar:b=>decidir(b.dataset.i,true,G.reviews[b.dataset.i].texto),recusar:b=>decidir(b.dataset.i,false),
+ excerto(b){const r=G.reviews[b.dataset.i];janela(`<h2>Publicar um excerto</h2><p class="mut">Corta o que quiseres, sem mudar o sentido. O texto original fica guardado.</p><form id="fx" data-i="${b.dataset.i}"><label class="f" for="gx">Texto a publicar</label><textarea id="gx" maxlength="600">${esc(r.publicado||r.texto)}</textarea><p class="err" role="alert"></p><button class="bt">Publicar</button></form>`)},
+ async bloquear(b){const p=G.pessoas.find(x=>x.uid===b.dataset.id);await api('g_bloquear',{uid:p.uid,bloquear:!p.bloqueado});await gestao();carregar()}
+};
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b)return;try{await A[b.dataset.a](b)}catch(x){erro(x.message)}});
+const F={
+ async fe(){email=$('ee').value.trim();await api('pedir',{email});codigo();$('ek').focus()},
+ async fk(){const r=await api('confirmar',{email,codigo:$('ek').value});if(r.token)return entrou(r.token);bilhete=r.novo;pedeNome()},
+ async fn(){const r=await api('criar',{bilhete,nome:$('en').value,aceita:$('ea').checked});await entrou(r.token)},
+ async fv(f){const n=k=>{const x=f.querySelector(`[name=${k}]:checked`);return x?+x.value:null},tx=$('vt').value.trim(),antes=D.votos[f.dataset.id]?.texto||'';await api('votar',{rid:f.dataset.id,comida:n('comida'),ambiente:n('ambiente'),servico:n('servico'),preco:$('vp').value,texto:tx});const id=f.dataset.id;await carregar();abrir(id);aviso(tx&&tx!==antes?t.guardadoRev:t.guardado)},
+ async fp(){const r=await api('sugerir',{nome:$('pn').value,zona:$('pz').value,cozinha:$('pc').value,morada:$('pm').value});await carregar();$('q').value='';$('q').dispatchEvent(new Event('input'));abrir(r.id);if(r.existia)aviso(t.existia)},
+ async fr(f){const d={id:f.dataset.id,visivel:$('g_visivel').checked};['nome','zona','cozinha','morada','telefone','site','descricao'].forEach(k=>d[k]=$('g_'+k).value);await api('g_guardar',d);dlg.close();aba='restaurantes';await gestao();carregar();aviso('Restaurante guardado')},
+ async fx(f){await decidir(f.dataset.i,true,$('gx').value)},
+ async fj(f){await api('g_juntar',{id:f.dataset.id,para:$('gj').value});dlg.close();await gestao();carregar();aviso('Restaurantes juntos')},
+ async fd(){await api('g_responsavel',{nome:$('dn').value,email:$('de').value});await gestao();carregar();aviso('Responsável atualizado')},
+ async fm(){await api('g_minimo',{min:$('gm').value});await gestao();carregar();aviso('Guardado')}
+};
+document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target,b=f.querySelector('.bt');b.disabled=true;try{await F[f.id](f)}catch(x){erro(x.message)}finally{b.disabled=false}});
+$('lingua').onclick=()=>{lg=lg==='pt'?'en':'pt';t=T[lg];mem.set('lg',lg);desenhar()};
+$('conta').onclick=()=>!D?.eu?entrar():D.eu.gestor?(aba=D.pendentes||!D.restaurantes.length?(D.pendentes?'rever':'restaurantes'):aba,gestao()).catch(e=>aviso(e.message)):conta();
+$('priv').onclick=()=>janela(`<h2>${t.privTit}</h2>${privTx()}`);
+document.querySelector('.marca').onclick=e=>{e.preventDefault();vista(false);scrollTo(0,0)};
+$('q').oninput=desLista;for(const i of['fz','fc','ord'])$(i).onchange=desLista;
+const doLink=()=>{if(location.hash.startsWith('#r-'))abrir(location.hash.slice(3))};
+addEventListener('hashchange',doLink);
+window.TRINTA={entrarCom:async tk=>{if(dlg.open)dlg.close();vista(false);porToken(tk);await carregar()}};
+textos();desenhar();carregar().then(doLink);
+}
+/* Cruz para apagar em todos os campos */
+(function(){
+ var SEL='input[type=text],input[type=number],input[type=search],input[type=email],input:not([type])';
+ function sync(w,i){w.classList.toggle('has',i.value!=='')}
+ function enhance(root){(root.querySelectorAll?root:document).querySelectorAll(SEL).forEach(function(i){
+  if(i.dataset.cx||i.readOnly||i.disabled||i.dataset.noclear!=null)return;i.dataset.cx='1';
+  var w=document.createElement('span');w.className='cw';i.parentNode.insertBefore(w,i);w.appendChild(i);
+  var b=document.createElement('button');b.type='button';b.className='cx';b.setAttribute('aria-label','Apagar o campo');b.textContent='×';w.appendChild(b);
+  b.addEventListener('mousedown',function(e){e.preventDefault()});
+  b.addEventListener('click',function(){i.value='';sync(w,i);i.dispatchEvent(new Event('input',{bubbles:true}));i.dispatchEvent(new Event('change',{bubbles:true}));i.focus()});
+  i.addEventListener('input',function(){sync(w,i)});sync(w,i);});}
+ enhance(document);
+ new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1)enhance(n.parentNode||n)})})}).observe(document.body,{childList:true,subtree:true});
+})();
+</script>
+</body>
+</html>
